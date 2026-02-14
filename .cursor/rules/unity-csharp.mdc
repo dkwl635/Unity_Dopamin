@@ -1,0 +1,37 @@
+---
+description: Unity C# 스크립트 작성 규칙
+globs: "**/*.cs"
+alwaysApply: false
+---
+
+# Unity C# 규칙
+
+## 스크립트 구조
+- `namespace KeepOnMining` 사용.
+- Unity 컴포넌트는 `MonoBehaviour` 상속, 필요한 참조는 `[SerializeField]` 로 인스펙터 연결.
+- `using UnityEngine;` / `using UnityEngine.UI;` 등 필요한 using만 명시.
+- **타입 표기**: using이 있으면 짧은 이름 사용. `UnityEngine.UI.Text` 대신 `Text`, `Slider` 등으로 작성. 전체 네임스페이스 중복 사용 금지.
+
+## 매니저·이벤트
+- 매니저 접근: `GameManager.Instance`, `ResourceManager` 등 기존 싱글톤/접근 방식 유지.
+- UI 갱신: `Start()` 또는 적절한 시점에 매니저 이벤트 구독 후, 핸들러에서 `Refresh()` 같은 메서드 호출.
+
+```csharp
+// ✅ 이벤트 구독 예시
+void Start()
+{
+    if (GameManager.Instance != null)
+    {
+        GameManager.Instance.OnLevelChanged += _ => Refresh();
+        GameManager.Instance.OnXpChanged += (_, __) => Refresh();
+    }
+    Refresh();
+}
+```
+
+## null 체크
+- 매니저/참조 사용 전 `if (Manager.Instance == null) return;` 또는 null 체크로 방어 코드 작성.
+
+## 명명
+- public 필드는 PascalCase, [SerializeField] private 필드는 camelCase 허용.
+- 이벤트 핸들러/갱신 메서드: `Refresh`, `OnXpChanged` 등 기존 네이밍 유지.

@@ -1,0 +1,23 @@
+---
+description: Dopamine(Keep on Mining) 프로젝트 전반 코딩·구조 규칙
+alwaysApply: true
+---
+
+# 프로젝트 규칙
+
+## 프로젝트 개요
+- Unity C# 프로젝트. "Keep on Mining" 스타일 채굴/매니저 게임.
+- 문서: `Assets/ARCHITECTURE_UI_PLAYER.md` 에 UI↔플레이어·매니저 관계도 있음. 구조 변경 시 참고.
+
+## 네임스페이스
+- C# 스크립트는 `namespace KeepOnMining` 사용.
+
+## 구조
+- **게임 로직**: `Assets/Scripts/Game/` (GameManager, ResourceManager, CraftingManager, SkillTreeManager, TalentCardManager, PlayerMiner, Rock 등)
+- **UI**: `Assets/Scripts/UI/` (매니저 이벤트 구독, 표시만 담당)
+- **에디터**: `Assets/Scripts/Editor/` (에디터 전용 스크립트)
+
+## AI 작업 시
+- 새 UI 추가 시 매니저에서 노출된 이벤트(OnXpChanged, OnLevelChanged 등)를 구독해 갱신하는 패턴 유지.
+- 싱글톤은 `GameManager.Instance`, `ResourceManager` 등 기존 패턴 따르기.
+- 기존 스크립트 스타일(SerializeField, 이벤트 기반 갱신)을 유지할 것.
