@@ -199,7 +199,33 @@ UI는 매니저의 이벤트를 구독하고, `Refresh()`로 화면을 갱신합
 
 ---
 
-## 6. 한 줄 요약
+## 6. 에디터 셋업 (KeepOnMining 메뉴)
+
+Unity 상단 메뉴 **KeepOnMining** 하위에서 데모 씬·UI·데이터를 생성·연결할 수 있습니다.
+
+| 메뉴 경로 | 스크립트 | 역할 |
+|----------|----------|------|
+| **Create / Demo Scene** | KeepOnMiningSceneSetup | 새 씬 + GameSystems/Player/Canvas/전체 UI 한 번에 생성 |
+| **Create / Rock Prefab** | CreateRockPrefab | Rock 프리팹 생성 |
+| **Create / Default Pickaxe & Skill Data** | CreateDefaultData | Pickaxe/Skill/Talent ScriptableObject 에셋 생성 |
+| **Setup / Game Session & Result Panel** | SetupUIRefrences | GameSystems에 매니저 + ResultPanel 추가 |
+| **Setup / Preparation Panel** | SetupUIRefrences | PreparationPanel 생성 및 참조 연결 |
+| **Setup / UI Prefabs & References** | SetupUIRefrences | 버튼 프리팹 생성 + 씬 내 UI 컴포넌트 참조 자동 연결 |
+| **Setup / Fix TMP Missing Font (current scene)** | SetupUIRefrences | 씬 내 TMP_Text에 기본 폰트 할당 |
+| **Setup / Set All UI Text to English (current scene)** | SetupUIRefrences | UI 텍스트 영문 기본값으로 일괄 설정 |
+| **Debug / Test Breakpoint** | BreakpointTest | 개발용: 중단점 테스트 |
+
+**권장 사용 흐름**
+
+- **처음부터 데모 씬 만들기**: `Create / Demo Scene` 실행 후, 필요 시 `Create / Rock Prefab`, `Create / Default Pickaxe & Skill Data`로 에셋 추가.
+- **기존 씬에 UI만 추가**: `Setup / Game Session & Result Panel`, `Setup / Preparation Panel` 등 개별 메뉴 실행 후 `Setup / UI Prefabs & References`로 참조 연결.
+- **TMP 폰트 깨짐**: `Setup / Fix TMP Missing Font` 또는 `Setup / Set All UI Text to English` 실행.
+
+공통 경로·폰트·UI 생성 헬퍼는 `Assets/Scripts/Editor/KeepOnMiningEditorShared.cs`에 정의되어 있습니다.
+
+---
+
+## 7. 한 줄 요약
 
 - **플레이어(PlayerMiner + PickaxeController)**가 Rock을 채굴하면 **ResourceManager**, **GameManager**에 광석·경험치가 쌓이고,
 - **UI**는 이 매니저들의 이벤트를 구독해 화면을 갱신하며,

@@ -1,12 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 namespace KeepOnMining
 {
     /// <summary>세션 남은 시간 표시</summary>
     public class SessionTimerUI : MonoBehaviour
     {
-        [SerializeField] Text timerText;
+        [SerializeField] TMP_Text timerText;
 
         void Start()
         {
@@ -23,7 +24,7 @@ namespace KeepOnMining
         void OnTick(float remaining)
         {
             if (timerText != null)
-                timerText.text = $"{Mathf.CeilToInt(remaining)}초 남음";
+                timerText.text = $"{Mathf.CeilToInt(remaining)}s left";
         }
     }
 }

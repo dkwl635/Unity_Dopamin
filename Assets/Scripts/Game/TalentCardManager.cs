@@ -15,10 +15,14 @@ namespace KeepOnMining
         float _totalDamageBonus = 1f;
         float _totalRateBonus = 1f;
         float _totalOreDropBonus = 1f;
+        readonly List<TalentCardData> _selectedThisRun = new List<TalentCardData>();
 
         public float TotalDamageBonus => _totalDamageBonus;
         public float TotalRateBonus => _totalRateBonus;
         public float TotalOreDropBonus => _totalOreDropBonus;
+
+        /// <summary>이번 런에서 선택한 탤런트 카드 목록 (보기 전용)</summary>
+        public IReadOnlyList<TalentCardData> SelectedCardsThisRun => _selectedThisRun;
 
         public event Action<TalentCardData[]> OnCardsOffered;
         public event Action<TalentCardData> OnCardSelected;
@@ -54,7 +58,17 @@ namespace KeepOnMining
             _totalDamageBonus += card.damageBonus;
             _totalRateBonus += card.rateBonus;
             _totalOreDropBonus += card.oreDropBonus;
+            _selectedThisRun.Add(card);
             OnCardSelected?.Invoke(card);
+        }
+
+        /// <summary>이번 런에서 쌓은 보너스만 초기화. 새 런 시작 시 호출.</summary>
+        public void ResetRun()
+        {
+            _totalDamageBonus = 1f;
+            _totalRateBonus = 1f;
+            _totalOreDropBonus = 1f;
+            _selectedThisRun.Clear();
         }
     }
 }

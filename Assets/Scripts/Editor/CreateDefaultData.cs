@@ -6,7 +6,7 @@ namespace KeepOnMining.Editor
 {
     public static class CreateDefaultData
     {
-        [MenuItem("KeepOnMining/Create Default Pickaxe & Skill Data")]
+        [MenuItem("KeepOnMining/Create/Default Pickaxe & Skill Data")]
         public static void Create()
         {
             string path = "Assets/Data";

@@ -7,7 +7,7 @@ namespace KeepOnMining.Editor
 {
     public static class CreateRockPrefab
     {
-        [MenuItem("KeepOnMining/Create Rock Prefab")]
+        [MenuItem("KeepOnMining/Create/Rock Prefab")]
         public static void Create()
         {
             var go = new GameObject("Rock");

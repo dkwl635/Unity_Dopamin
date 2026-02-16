@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 namespace KeepOnMining
 {
@@ -8,7 +9,7 @@ namespace KeepOnMining
     {
         [SerializeField] GameObject pickaxeButtonPrefab;
         [SerializeField] Transform container;
-        [SerializeField] Text equippedText;
+        [SerializeField] TMP_Text equippedText;
 
         void Start()
         {
@@ -22,7 +23,7 @@ namespace KeepOnMining
                 {
                     var go = Instantiate(pickaxeButtonPrefab, container);
                     var btn = go.GetComponent<Button>();
-                    var label = go.GetComponentInChildren<Text>();
+                    var label = go.GetComponentInChildren<TMP_Text>();
                     if (label != null)
                         label.text = CraftingManager.Instance.IsCrafted(p)
                             ? $"{p.displayName} (Equip)"
@@ -42,8 +43,26 @@ namespace KeepOnMining
                 }
             }
             CraftingManager.Instance.OnEquipped += _ => Refresh();
+            if (GameSessionManager.Instance != null)
+            {
+                GameSessionManager.Instance.OnPreparationPhase += ShowPanel;
+                GameSessionManager.Instance.OnSessionStarted += HidePanel;
+                gameObject.SetActive(GameSessionManager.Instance.CurrentPhase == GamePhase.Preparation);
+            }
             Refresh();
         }
+
+        void OnDestroy()
+        {
+            if (GameSessionManager.Instance != null)
+            {
+                GameSessionManager.Instance.OnPreparationPhase -= ShowPanel;
+                GameSessionManager.Instance.OnSessionStarted -= HidePanel;
+            }
+        }
+
+        void ShowPanel() => gameObject.SetActive(true);
+        void HidePanel() => gameObject.SetActive(false);
 
         void Refresh()
         {

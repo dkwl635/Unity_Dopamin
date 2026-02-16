@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace KeepOnMining
 {
@@ -68,6 +67,19 @@ namespace KeepOnMining
         public float GetRockHpMultiplier()
         {
             return 1f + _totalTalentLevel * 0.1f; // 탤런트 레벨당 10% HP 증가
+        }
+
+        /// <summary>이번 런만 초기화 (레벨/XP/탤런트). 메타 진행(인벤토리 등)은 유지.</summary>
+        public void ResetRun()
+        {
+            _level = 1;
+            _currentXp = 0;
+            _talentPoints = 0;
+            _totalTalentLevel = 0;
+            OnLevelChanged?.Invoke(_level);
+            OnXpChanged?.Invoke(_currentXp, XpToNextLevel);
+            OnTalentPointsChanged?.Invoke(_talentPoints);
+            OnTalentLevelChanged?.Invoke(_totalTalentLevel);
         }
     }
 }

@@ -1,6 +1,7 @@
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 namespace KeepOnMining
 {
@@ -8,7 +9,7 @@ namespace KeepOnMining
     public class ResultPanelUI : MonoBehaviour
     {
         [SerializeField] GameObject panelRoot;
-        [SerializeField] Text resultText;
+        [SerializeField] TMP_Text resultText;
         [SerializeField] Button saveButton;
 
         StringBuilder _sb = new StringBuilder();
@@ -38,7 +39,7 @@ namespace KeepOnMining
         {
             if (ResourceManager.Instance == null || resultText == null) return;
             _sb.Clear();
-            _sb.AppendLine("【 이번 세션 결과 】\n");
+            _sb.AppendLine("Session Result\n");
             int totalBars = 0;
             foreach (OreType t in System.Enum.GetValues(typeof(OreType)))
             {
@@ -46,11 +47,11 @@ namespace KeepOnMining
                 int bars = ResourceManager.Instance.GetConvertibleBars(t);
                 if (ore > 0)
                 {
-                    _sb.AppendLine($"{t}: {ore} 광석 → {bars} 주괴");
+                    _sb.AppendLine($"{t}: {ore} ore -> {bars} bars");
                     totalBars += bars;
                 }
             }
-            _sb.AppendLine($"\n(3광석 = 1주괴)\n총 {totalBars} 주괴 저장 예정");
+            _sb.AppendLine($"\n(3 ore = 1 bar)\nTotal {totalBars} bars to save");
             resultText.text = _sb.ToString();
         }
 
@@ -58,7 +59,7 @@ namespace KeepOnMining
         {
             ResourceManager.Instance?.ConvertSessionToInventory();
             if (panelRoot != null) panelRoot.SetActive(false);
-            GameSessionManager.Instance?.CloseResultAndRestart();
+            GameSessionManager.Instance?.GoToPreparationPhase();
         }
     }
 }

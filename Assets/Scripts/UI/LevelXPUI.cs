@@ -1,11 +1,12 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 namespace KeepOnMining
 {
     public class LevelXPUI : MonoBehaviour
     {
-        [SerializeField] Text levelText;
+        [SerializeField] TMP_Text levelText;
         [SerializeField] Slider xpSlider;
 
         void Start()

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 namespace KeepOnMining
 {
@@ -9,7 +10,7 @@ namespace KeepOnMining
     {
         [SerializeField] GameObject nodeButtonPrefab;
         [SerializeField] Transform container;
-        [SerializeField] Text infoText;
+        [SerializeField] TMP_Text infoText;
 
         List<Button> _buttons = new List<Button>();
 
@@ -25,7 +26,7 @@ namespace KeepOnMining
                 {
                     var go = Instantiate(nodeButtonPrefab, container);
                     var btn = go.GetComponent<Button>();
-                    var label = go.GetComponentInChildren<Text>();
+                    var label = go.GetComponentInChildren<TMP_Text>();
                     if (label != null) label.text = node.nodeName + $" ({node.costAmount} {node.costBar})";
                     if (btn != null)
                     {
@@ -36,8 +37,26 @@ namespace KeepOnMining
                 }
             }
             SkillTreeManager.Instance.OnNodeUnlocked += _ => Refresh();
+            if (GameSessionManager.Instance != null)
+            {
+                GameSessionManager.Instance.OnPreparationPhase += ShowPanel;
+                GameSessionManager.Instance.OnSessionStarted += HidePanel;
+                gameObject.SetActive(GameSessionManager.Instance.CurrentPhase == GamePhase.Preparation);
+            }
             Refresh();
         }
+
+        void OnDestroy()
+        {
+            if (GameSessionManager.Instance != null)
+            {
+                GameSessionManager.Instance.OnPreparationPhase -= ShowPanel;
+                GameSessionManager.Instance.OnSessionStarted -= HidePanel;
+            }
+        }
+
+        void ShowPanel() => gameObject.SetActive(true);
+        void HidePanel() => gameObject.SetActive(false);
 
         void OnNodeClick(SkillNodeData node)
         {
